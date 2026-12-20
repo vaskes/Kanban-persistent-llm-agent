@@ -1,5 +1,21 @@
 # Kanban-persistent-llm-agent
 
+> [!CAUTION]
+> ## ⛔ Project Closed — not developed anymore (deprecated)
+>
+> **This project was closed on 2026-12-21. It is no longer developed and is deprecated.**
+>
+> - No further commits, issues, pull requests or releases — the repository is
+>   **archived (read-only)** on GitHub.
+> - The live deployment on `llmhost1` (the `kanban-web` board and the `kanban-pg`
+>   Postgres container) has been **stopped and removed**; see [Closure notes](#closure-notes).
+> - What was here: **Part 1 only** — the task-tracker core (state-machine board with
+>   structural guards, Postgres 16 + pgvector, agent API). The agent runtime was
+>   never built.
+>
+> Licensing is unchanged: the code stays **proprietary** — publicly readable, not
+> open source, no free use granted. See [LICENSE](LICENSE) and [NOTICE](NOTICE).
+
 A persistent, self-running LLM agent whose task board *is* its state machine.
 
 > **Proprietary. Publicly readable, not open source. No free use granted.**
@@ -7,7 +23,7 @@ A persistent, self-running LLM agent whose task board *is* its state machine.
 > Public visibility grants viewing only — no running, copying, modifying,
 > commercial use, non-commercial use, or use as ML training data. Ask first.
 
-**Status: Part 1 complete — task tracker core. No agent runtime yet.**
+**Status: CLOSED 2026-12-21 — project closed, not developed anymore, deprecated.**
 
 | | |
 |---|---|
@@ -204,3 +220,29 @@ trigger firing on raw SQL that bypasses the application entirely.
 
 Agent runtime, memory/retrieval, digestor, LoRA training, continual learner.
 Schema for `memories` already exists so that part 2+ does not re-migrate.
+
+## Closure notes
+
+Closed 2026-12-21 by the repository owner (vaskes). The project was never
+finished — Part 1 (the task-tracker core) was complete and tested, but the
+agent runtime, the learning layer and the digestor of Parts 2–3 were never
+built, and no further development was planned.
+
+What was shut down on `llmhost1`:
+
+| Piece | What it was | Action |
+|---|---|---|
+| `kanban-web.service` | gunicorn + Django/HTMX board, admin, agent API | stopped, disabled, unit file removed |
+| `kanban-pg` (container) | Postgres 16 + pgvector 0.8.6, board database | removed together with its `kanban-pgdata` volume |
+| `/opt/mavis-agent/kanban-agent` | application checkout and virtualenv | removed |
+| `vaskes/kanban-agent.git` (Gitea) | local mirror of this repository | deleted |
+
+The board data was not thrown away: a full `pg_dump` of the database, the
+deployment `.env` and the container specification were archived on the host
+before removal, under `/opt/trash/kanban-closed-2026-12-21/`. Restoring the
+stack is a matter of re-creating the container from that dump and re-installing
+the unit from `deploy/kanban-web.service`.
+
+The branch `main-bundle` (a divergent line of work that was never merged into
+`main`) was discarded together with the checkout and is **not** recoverable
+from this repository.

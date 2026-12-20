@@ -3,6 +3,14 @@
 All notable changes. Format follows Keep a Changelog; versioning is not
 meaningful yet while part 1 is the only shipped phase.
 
+## [Closed] — 2026-12-21
+
+Project closed by the repository owner. Not developed anymore, deprecated. The
+repository is archived (read-only); the `llmhost1` deployment (`kanban-web`,
+`kanban-pg`) was stopped and removed, with a database dump kept on the host.
+No code changes follow this entry — the last functional state of the project is
+the one below.
+
 ## [Unreleased] — Part 1, task tracker core
 
 ### Added
